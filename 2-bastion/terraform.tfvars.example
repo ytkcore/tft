@@ -1,0 +1,36 @@
+# AWS Configuration
+aws_region  = "ap-northeast-2"
+environment = "production"
+project_name = "rke2-cluster"
+owner       = "DevOps Team"
+
+# Remote State Configuration
+state_bucket = "my-terraform-state-rke2"  # S3 bucket for terraform state
+
+# Bastion Configuration
+bastion_instance_type = "t3.micro"
+bastion_disk_size     = 20  # GB
+
+# SSH Access Configuration
+# ⚠️ SSH is DISABLED by default for security
+# Only enable SSH for emergency access
+enable_ssh_access = false
+
+# If you need to enable SSH temporarily, set enable_ssh_access = true
+# and specify allowed IPs:
+# enable_ssh_access = true
+# ssh_allowed_cidrs = ["YOUR_IP/32"]
+
+# VPC Endpoints for SSM (recommended)
+enable_vpc_endpoints = true
+
+# Monitoring
+enable_cloudwatch_logs = true
+log_retention_days     = 30
+
+# Additional Tags
+additional_tags = {
+  Department = "Engineering"
+  CostCenter = "IT-OPS"
+  Security   = "SSM-Only"
+}

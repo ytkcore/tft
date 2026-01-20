@@ -1,0 +1,26 @@
+# AWS Configuration
+aws_region  = "ap-northeast-2"  # Seoul
+environment = "production"
+project_name = "rke2-cluster"
+owner       = "DevOps Team"
+
+# Network Configuration
+vpc_cidr                     = "10.0.0.0/16"
+availability_zones           = ["ap-northeast-2a", "ap-northeast-2b"]
+public_subnet_cidrs          = ["10.0.41.0/24", "10.0.32.0/24"]
+private_data_plane_cidrs     = ["10.0.21.0/24", "10.0.22.0/24"]
+private_control_plane_cidrs  = ["10.0.11.0/24", "10.0.12.0/24"]
+private_db_cidrs             = ["10.0.1.0/24", "10.0.2.0/24"]
+
+# Bastion Configuration
+bastion_allowed_cidrs = ["YOUR_IP/32"]  # ⚠️ CHANGE THIS!
+
+# Monitoring
+enable_cloudwatch_logs = true
+log_retention_days     = 30
+
+# Additional Tags
+additional_tags = {
+  Department = "Engineering"
+  CostCenter = "IT-OPS"
+}

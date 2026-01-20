@@ -1,0 +1,22 @@
+# Backend configuration for Terraform state
+# Copy this file to each layer as backend.tf and update the key
+
+terraform {
+  backend "s3" {
+    bucket         = "my-terraform-state-rke2"  # Change this to your bucket name
+    key            = "LAYER_NAME/terraform.tfstate"  # Change LAYER_NAME for each layer
+    region         = "ap-northeast-2"
+    encrypt        = true
+    dynamodb_table = "terraform-state-lock"
+    
+    # Optional: Use workspace-based state files
+    # workspace_key_prefix = "workspaces"
+  }
+}
+
+# Alternative: Local backend (for testing only)
+# terraform {
+#   backend "local" {
+#     path = "terraform.tfstate"
+#   }
+# }

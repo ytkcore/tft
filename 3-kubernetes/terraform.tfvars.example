@@ -1,0 +1,45 @@
+# AWS Configuration
+aws_region  = "ap-northeast-2"
+environment = "production"
+project_name = "rke2-cluster"
+owner       = "DevOps Team"
+
+# Remote State Configuration
+state_bucket = "my-terraform-state-rke2"  # S3 bucket for terraform state
+
+# RKE2 Configuration
+rke2_version       = "v1.29.0+rke2r1"
+kubernetes_version = "1.29"
+
+# Control Plane Configuration
+control_plane_count         = 3            # Must be odd number (1, 3, 5)
+control_plane_instance_type = "t3.medium"  # 2 vCPU, 4GB RAM
+control_plane_disk_size     = 50           # GB
+
+# Worker Node Configuration
+worker_count         = 3           # Adjust based on workload
+worker_instance_type = "t3.large"  # 2 vCPU, 8GB RAM
+worker_disk_size     = 100         # GB
+
+# Bastion Configuration
+bastion_instance_type = "t3.micro"
+bastion_allowed_cidrs = ["YOUR_IP/32"]  # ⚠️ CHANGE THIS!
+
+# Load Balancer Configuration
+enable_alb = true
+enable_nlb = true
+
+# Monitoring and Logging
+enable_cloudwatch_logs = true
+log_retention_days     = 30
+
+# Security Configuration
+enable_cluster_encryption = true
+enable_pod_security_policy = true
+cis_profile = "hardened"  # Options: "permissive" or "hardened"
+
+# Additional Tags
+additional_tags = {
+  Department = "Engineering"
+  CostCenter = "IT-OPS"
+}

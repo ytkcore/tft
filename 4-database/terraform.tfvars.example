@@ -1,0 +1,27 @@
+# AWS Configuration
+aws_region  = "ap-northeast-2"
+environment = "production"
+project_name = "rke2-cluster"
+owner       = "DevOps Team"
+
+# Remote State Configuration
+state_bucket = "my-terraform-state-rke2"  # S3 bucket for terraform state
+
+# Database Configuration
+db_instance_class    = "db.t3.medium"
+db_allocated_storage = 100
+db_engine_version    = "15.4"
+db_name              = "appdb"
+db_username          = "dbadmin"
+# db_password will be auto-generated if not provided
+# db_password = "YourSecurePassword123!"
+
+# Features
+enable_encryption   = true
+enable_read_replica = true
+
+# Additional Tags
+additional_tags = {
+  Department = "Engineering"
+  CostCenter = "IT-OPS"
+}
